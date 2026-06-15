@@ -1,0 +1,72 @@
+/* --- BLOQUE PARA EL FOOTER (Sin cambios) --- */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+body {
+    display: flex;
+    flex-direction: column;
+}
+main {
+    flex: 1;
+}
+/* ------------------------------------------ */
+
+section {
+    width: 80%;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.img-galeria {
+    width: 22%;
+    margin-bottom: 10px;
+}
+
+/* estilos para el modelo */
+.modelo {
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    z-index: 1000000;
+    background: rgba(0,0,0,0.8);
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center; 
+    justify-content: center; /* Asegura el centrado de la imagen */
+}
+
+.img-modelo {
+    width: 450px;
+    display: block;
+}
+
+.cerrar {
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+    position: absolute; 
+    top: 20px;
+    right: 30px;
+}
+
+/* mediaqueries para tablets */
+@media only screen and (max-width: 980px){
+    section {
+        width: 90%;
+    }
+    .img-galeria {
+        width: 45%;
+    }
+}
+/* mediaqueries para celulares */
+@media only screen and (max-width: 480px){
+    section {
+        width: 98%;
+    }
+    .img-galeria {
+        width: 100%;
+    }
+}
