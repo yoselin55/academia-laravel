@@ -91,7 +91,7 @@
                         <span class="libro-cat cat-ciencias">Ciencias</span>
                         <h6 class="mt-2">Álgebra Superior</h6>
                         <p class="libro-autor"><i class="bi bi-person me-1"></i>García, M.</p>
-                        <a href="#" class="btn-descargar"><i class="bi bi-download"></i>Ver libro</a>
+                        <a href="https://openstax.org/books/college-algebra-2e/pages/1-introduction-to-prerequisites" target="_blank" rel="noopener" class="btn-descargar"><i class="bi bi-box-arrow-up-right"></i>Ver libro</a>
                     </div>
                 </div>
             </div>
@@ -104,7 +104,7 @@
                         <span class="libro-cat cat-humanidades">Humanidades</span>
                         <h6 class="mt-2">Comprensión Lectora</h6>
                         <p class="libro-autor"><i class="bi bi-person me-1"></i>Quispe, A.</p>
-                        <a href="#" class="btn-descargar"><i class="bi bi-download"></i>Ver libro</a>
+                        <a href="https://www.scielo.org.pe/scielo.php?pid=S2307-79992020000100009&script=sci_arttext" target="_blank" rel="noopener" class="btn-descargar"><i class="bi bi-box-arrow-up-right"></i>Ver libro</a>
                     </div>
                 </div>
             </div>
@@ -117,7 +117,7 @@
                         <span class="libro-cat cat-tecnologia">Tecnología</span>
                         <h6 class="mt-2">Introducción a la Programación</h6>
                         <p class="libro-autor"><i class="bi bi-person me-1"></i>Torres, R.</p>
-                        <a href="#" class="btn-descargar"><i class="bi bi-download"></i>Ver libro</a>
+                        <a href="https://openstax.org/books/introduction-python-programming/pages/preface" target="_blank" rel="noopener" class="btn-descargar"><i class="bi bi-box-arrow-up-right"></i>Ver libro</a>
                     </div>
                 </div>
             </div>
@@ -130,7 +130,7 @@
                         <span class="libro-cat cat-idiomas">Idiomas</span>
                         <h6 class="mt-2">English Grammar in Use</h6>
                         <p class="libro-autor"><i class="bi bi-person me-1"></i>Murphy, R.</p>
-                        <a href="#" class="btn-descargar"><i class="bi bi-download"></i>Ver libro</a>
+                        <a href="https://archive.org/search?query=english+grammar+in+use+murphy" target="_blank" rel="noopener" class="btn-descargar"><i class="bi bi-box-arrow-up-right"></i>Ver libro</a>
                     </div>
                 </div>
             </div>
@@ -143,7 +143,7 @@
                         <span class="libro-cat cat-ciencias">Ciencias</span>
                         <h6 class="mt-2">Física Universitaria</h6>
                         <p class="libro-autor"><i class="bi bi-person me-1"></i>Sears & Zemansky</p>
-                        <a href="#" class="btn-descargar"><i class="bi bi-download"></i>Ver libro</a>
+                        <a href="https://openstax.org/books/university-physics-volume-1/pages/preface" target="_blank" rel="noopener" class="btn-descargar"><i class="bi bi-box-arrow-up-right"></i>Ver libro</a>
                     </div>
                 </div>
             </div>
@@ -156,7 +156,7 @@
                         <span class="libro-cat cat-arte">Arte</span>
                         <h6 class="mt-2">Historia del Arte</h6>
                         <p class="libro-autor"><i class="bi bi-person me-1"></i>Gombrich, E.</p>
-                        <a href="#" class="btn-descargar"><i class="bi bi-download"></i>Ver libro</a>
+                        <a href="https://archive.org/search?query=gombrich+story+of+art" target="_blank" rel="noopener" class="btn-descargar"><i class="bi bi-box-arrow-up-right"></i>Ver libro</a>
                     </div>
                 </div>
             </div>
@@ -169,7 +169,7 @@
                         <span class="libro-cat cat-humanidades">Humanidades</span>
                         <h6 class="mt-2">Historia del Perú</h6>
                         <p class="libro-autor"><i class="bi bi-person me-1"></i>Basadre, J.</p>
-                        <a href="#" class="btn-descargar"><i class="bi bi-download"></i>Ver libro</a>
+                        <a href="https://archive.org/search?query=basadre+historia+del+peru" target="_blank" rel="noopener" class="btn-descargar"><i class="bi bi-box-arrow-up-right"></i>Ver libro</a>
                     </div>
                 </div>
             </div>
@@ -182,7 +182,7 @@
                         <span class="libro-cat cat-tecnologia">Tecnología</span>
                         <h6 class="mt-2">Office 365 Completo</h6>
                         <p class="libro-autor"><i class="bi bi-person me-1"></i>Vega, S.</p>
-                        <a href="#" class="btn-descargar"><i class="bi bi-download"></i>Ver libro</a>
+                        <a href="https://support.microsoft.com/es-es/training" target="_blank" rel="noopener" class="btn-descargar"><i class="bi bi-box-arrow-up-right"></i>Ver libro</a>
                     </div>
                 </div>
             </div>

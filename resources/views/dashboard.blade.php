@@ -120,11 +120,26 @@
                 </a>
             </div>
 
+            <div class="col-md-6 col-lg-4">
+                <a href="{{ route('carrito.index') }}" class="dash-action dash-card" style="background:#fff;color:#0f172a">
+                    <div class="dash-icon" style="background:#fce7f3">
+                        <i class="bi bi-cart3" style="color:#9d174d"></i>
+                    </div>
+                    <div>
+                        <div class="fw-700" style="font-weight:700">Mi Carrito</div>
+                        <div class="text-muted" style="font-size:.82rem">
+                            @php $n = count(session('carrito',[])); @endphp
+                            {{ $n > 0 ? $n.' curso(s) por pagar' : 'Ver y pagar cursos' }}
+                        </div>
+                    </div>
+                </a>
+            </div>
+
             <div class="col-12 mt-2">
                 <div class="p-4 rounded-4 text-center" style="background:linear-gradient(135deg,#0f172a,#1e3a5f);color:#fff">
-                    <i class="bi bi-info-circle me-2" style="color:#f59e0b"></i>
-                    <span style="font-size:.88rem">¿Quieres inscribirte a otro curso?
-                        <a href="{{ route('inscripcion') }}" style="color:#f59e0b;font-weight:700"> Inscríbete aquí</a>
+                    <i class="bi bi-cart-plus me-2" style="color:#f59e0b"></i>
+                    <span style="font-size:.88rem">¿Quieres comprar un curso?
+                        <a href="{{ route('cursos') }}" style="color:#f59e0b;font-weight:700"> Ver cursos y precios</a>
                     </span>
                 </div>
             </div>

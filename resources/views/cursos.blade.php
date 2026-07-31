@@ -13,10 +13,15 @@
     .curso-card h5 { font-weight: 700; color: #0f172a; font-size: 1rem; }
     .curso-card p  { font-size: .85rem; color: #64748b; }
     .curso-info span { font-size: .78rem; color: #94a3b8; margin-right: 14px; }
-    .btn-curso { background: #0f172a; color: #fff; border-radius: 50px; font-size: .82rem; font-weight: 600; padding: 8px 20px; border: none; transition: background .2s; }
-    .btn-curso:hover { background: #f59e0b; color: #0f172a; }
+    .precio { font-size: 1.25rem; font-weight: 800; color: #0f172a; }
+    .precio span { font-size: .72rem; font-weight: 500; color: #94a3b8; }
+    .btn-carrito { background: #0f172a; color: #fff; border-radius: 50px; font-size: .82rem; font-weight: 600; padding: 8px 20px; border: none; transition: background .2s; }
+    .btn-carrito:hover { background: #f59e0b; color: #0f172a; }
+    .btn-carrito-outline { border: 2px solid #0f172a; color: #0f172a; background: transparent; border-radius: 50px; font-size: .82rem; font-weight: 600; padding: 6px 16px; transition: all .2s; }
+    .btn-carrito-outline:hover { background: #0f172a; color: #fff; }
     .filter-btn { border-radius: 50px; font-size: .82rem; font-weight: 600; padding: 6px 18px; border: 2px solid #e2e8f0; color: #64748b; background: transparent; cursor: pointer; transition: all .2s; }
     .filter-btn.active, .filter-btn:hover { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .added-badge { background: #dcfce7; color: #166534; border-radius: 50px; font-size: .72rem; font-weight: 700; padding: 3px 10px; }
 </style>
 @endpush
 
@@ -31,7 +36,7 @@
                 <div style="font-size:3rem;margin-bottom:16px"><i class="bi bi-lock-fill" style="color:#f59e0b"></i></div>
                 <h5 class="fw-bold text-white mb-2">Necesitas una cuenta</h5>
                 <p style="color:rgba(255,255,255,0.55);font-size:.88rem;margin-bottom:24px">
-                    Para inscribirte a un curso debes iniciar sesión o crear una cuenta gratuita.
+                    Para agregar cursos al carrito debes iniciar sesión o crear una cuenta gratuita.
                 </p>
                 <div class="d-flex gap-3 justify-content-center">
                     <a href="{{ route('login') }}" class="btn fw-700 px-4 py-2"
@@ -60,6 +65,21 @@
 <section class="py-5 bg-light">
     <div class="container">
 
+        @if(session('cart_added'))
+            <div class="alert border-0 rounded-3 mb-4 d-flex align-items-center gap-2"
+                 style="background:#f0fdf4;color:#166534">
+                <i class="bi bi-cart-check-fill fs-5"></i>
+                <strong>{{ session('cart_added') }}</strong> fue agregado al carrito.
+                <a href="{{ route('carrito.index') }}" class="ms-auto btn btn-sm btn-success rounded-pill">
+                    Ver carrito <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+        @endif
+
+        @if(session('info'))
+            <div class="alert alert-info border-0 rounded-3 mb-4">{{ session('info') }}</div>
+        @endif
+
         {{-- Filtros --}}
         <div class="text-center mb-5 d-flex flex-wrap gap-2 justify-content-center">
             <button class="filter-btn active">Todos</button>
@@ -71,133 +91,73 @@
 
         <div class="row g-4">
 
-            <div class="col-md-6 col-lg-4">
-                <div class="card curso-card shadow-sm h-100">
-                    <img src="{{ asset('images/cursos/curso-matematica.jpg') }}" class="card-img-top" alt="Matemática">
-                    <div class="card-body d-flex flex-column">
-                        <span class="curso-badge mb-2 d-inline-block">Ciencias</span>
-                        <h5>Matemática Avanzada</h5>
-                        <p>Álgebra, geometría analítica y cálculo diferencial para prepararte en los mejores estándares.</p>
-                        <div class="curso-info mb-3">
-                            <span><i class="bi bi-clock me-1"></i>3 meses</span>
-                            <span><i class="bi bi-people me-1"></i>25 alumnos</span>
-                            <span><i class="bi bi-star-fill text-warning me-1"></i>4.9</span>
-                        </div>
-                        @auth
-                            <a href="{{ route('inscripcion') }}" class="btn-curso mt-auto">Inscribirme</a>
-                        @else
-                            <button type="button" class="btn-curso mt-auto" data-bs-toggle="modal" data-bs-target="#modalLogin">Inscribirme</button>
-                        @endauth
-                    </div>
-                </div>
-            </div>
+            @php
+                $enCarrito = array_keys(session('carrito', []));
+                $cursos = [
+                    ['slug'=>'matematica',   'img'=>'curso-matematica.jpg',   'cat'=>'Ciencias',     'nombre'=>'Matemática Avanzada',      'desc'=>'Álgebra, geometría analítica y cálculo diferencial para prepararte en los mejores estándares.',     'dur'=>'3 meses','alumnos'=>25,'rating'=>4.9,'precio'=>150],
+                    ['slug'=>'comunicacion', 'img'=>'curso-comunicacion.jpg', 'cat'=>'Humanidades',  'nombre'=>'Comunicación y Redacción',  'desc'=>'Desarrolla habilidades de comprensión lectora, argumentación y escritura académica.',              'dur'=>'2 meses','alumnos'=>30,'rating'=>4.8,'precio'=>120],
+                    ['slug'=>'ciencias',     'img'=>'curso-ciencias.jpg',     'cat'=>'Ciencias',     'nombre'=>'Física y Química',          'desc'=>'Laboratorio virtual y clases prácticas que hacen la ciencia fácil y aplicada al mundo real.',    'dur'=>'4 meses','alumnos'=>20,'rating'=>4.7,'precio'=>140],
+                    ['slug'=>'ingles',       'img'=>'curso-ingles.jpg',       'cat'=>'Idiomas',      'nombre'=>'Inglés Intensivo',          'desc'=>'Del nivel básico al avanzado con metodología comunicativa y práctica oral diaria.',               'dur'=>'6 meses','alumnos'=>15,'rating'=>5.0,'precio'=>180],
+                    ['slug'=>'computacion',  'img'=>'curso-computacion.jpg',  'cat'=>'Tecnología',   'nombre'=>'Computación e Informática', 'desc'=>'Office, programación básica y uso de herramientas digitales para el entorno laboral.',            'dur'=>'3 meses','alumnos'=>25,'rating'=>4.8,'precio'=>160],
+                    ['slug'=>'historia',     'img'=>'curso-historia.jpg',     'cat'=>'Humanidades',  'nombre'=>'Historia y Geografía',      'desc'=>'Análisis crítico de eventos históricos y comprensión del mundo contemporáneo.',                   'dur'=>'2 meses','alumnos'=>28,'rating'=>4.6,'precio'=>110],
+                ];
+            @endphp
 
+            @foreach($cursos as $c)
             <div class="col-md-6 col-lg-4">
                 <div class="card curso-card shadow-sm h-100">
-                    <img src="{{ asset('images/cursos/curso-comunicacion.jpg') }}" class="card-img-top" alt="Comunicación">
+                    <img src="{{ asset('images/cursos/'.$c['img']) }}" class="card-img-top" alt="{{ $c['nombre'] }}">
                     <div class="card-body d-flex flex-column">
-                        <span class="curso-badge mb-2 d-inline-block">Humanidades</span>
-                        <h5>Comunicación y Redacción</h5>
-                        <p>Desarrolla habilidades de comprensión lectora, argumentación y escritura académica.</p>
+                        <span class="curso-badge mb-2 d-inline-block">{{ $c['cat'] }}</span>
+                        <h5>{{ $c['nombre'] }}</h5>
+                        <p>{{ $c['desc'] }}</p>
                         <div class="curso-info mb-3">
-                            <span><i class="bi bi-clock me-1"></i>2 meses</span>
-                            <span><i class="bi bi-people me-1"></i>30 alumnos</span>
-                            <span><i class="bi bi-star-fill text-warning me-1"></i>4.8</span>
+                            <span><i class="bi bi-clock me-1"></i>{{ $c['dur'] }}</span>
+                            <span><i class="bi bi-people me-1"></i>{{ $c['alumnos'] }} alumnos</span>
+                            <span><i class="bi bi-star-fill text-warning me-1"></i>{{ $c['rating'] }}</span>
                         </div>
-                        @auth
-                            <a href="{{ route('inscripcion') }}" class="btn-curso mt-auto">Inscribirme</a>
-                        @else
-                            <button type="button" class="btn-curso mt-auto" data-bs-toggle="modal" data-bs-target="#modalLogin">Inscribirme</button>
-                        @endauth
-                    </div>
-                </div>
-            </div>
 
-            <div class="col-md-6 col-lg-4">
-                <div class="card curso-card shadow-sm h-100">
-                    <img src="{{ asset('images/cursos/curso-ciencias.jpg') }}" class="card-img-top" alt="Ciencias">
-                    <div class="card-body d-flex flex-column">
-                        <span class="curso-badge mb-2 d-inline-block">Ciencias</span>
-                        <h5>Física y Química</h5>
-                        <p>Laboratorio virtual y clases prácticas que hacen la ciencia fácil y aplicada al mundo real.</p>
-                        <div class="curso-info mb-3">
-                            <span><i class="bi bi-clock me-1"></i>4 meses</span>
-                            <span><i class="bi bi-people me-1"></i>20 alumnos</span>
-                            <span><i class="bi bi-star-fill text-warning me-1"></i>4.7</span>
-                        </div>
-                        @auth
-                            <a href="{{ route('inscripcion') }}" class="btn-curso mt-auto">Inscribirme</a>
-                        @else
-                            <button type="button" class="btn-curso mt-auto" data-bs-toggle="modal" data-bs-target="#modalLogin">Inscribirme</button>
-                        @endauth
-                    </div>
-                </div>
-            </div>
+                        <div class="d-flex align-items-center justify-content-between mt-auto">
+                            <div class="precio">
+                                S/. {{ $c['precio'] }}<br>
+                                <span>por curso</span>
+                            </div>
 
-            <div class="col-md-6 col-lg-4">
-                <div class="card curso-card shadow-sm h-100">
-                    <img src="{{ asset('images/cursos/curso-ingles.jpg') }}" class="card-img-top" alt="Inglés">
-                    <div class="card-body d-flex flex-column">
-                        <span class="curso-badge mb-2 d-inline-block">Idiomas</span>
-                        <h5>Inglés Intensivo</h5>
-                        <p>Del nivel básico al avanzado con metodología comunicativa y práctica oral diaria.</p>
-                        <div class="curso-info mb-3">
-                            <span><i class="bi bi-clock me-1"></i>6 meses</span>
-                            <span><i class="bi bi-people me-1"></i>15 alumnos</span>
-                            <span><i class="bi bi-star-fill text-warning me-1"></i>5.0</span>
+                            @if(in_array($c['slug'], $enCarrito))
+                                <span class="added-badge"><i class="bi bi-check2 me-1"></i>En carrito</span>
+                            @else
+                                @auth
+                                    <form method="POST" action="{{ route('carrito.add', $c['slug']) }}">
+                                        @csrf
+                                        <button type="submit" class="btn-carrito">
+                                            <i class="bi bi-cart-plus me-1"></i>Agregar
+                                        </button>
+                                    </form>
+                                @else
+                                    <button type="button" class="btn-carrito" data-bs-toggle="modal" data-bs-target="#modalLogin">
+                                        <i class="bi bi-cart-plus me-1"></i>Agregar
+                                    </button>
+                                @endauth
+                            @endif
                         </div>
-                        @auth
-                            <a href="{{ route('inscripcion') }}" class="btn-curso mt-auto">Inscribirme</a>
-                        @else
-                            <button type="button" class="btn-curso mt-auto" data-bs-toggle="modal" data-bs-target="#modalLogin">Inscribirme</button>
-                        @endauth
                     </div>
                 </div>
             </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="card curso-card shadow-sm h-100">
-                    <img src="{{ asset('images/cursos/curso-computacion.jpg') }}" class="card-img-top" alt="Computación">
-                    <div class="card-body d-flex flex-column">
-                        <span class="curso-badge mb-2 d-inline-block">Tecnología</span>
-                        <h5>Computación e Informática</h5>
-                        <p>Office, programación básica y uso de herramientas digitales para el entorno laboral.</p>
-                        <div class="curso-info mb-3">
-                            <span><i class="bi bi-clock me-1"></i>3 meses</span>
-                            <span><i class="bi bi-people me-1"></i>25 alumnos</span>
-                            <span><i class="bi bi-star-fill text-warning me-1"></i>4.8</span>
-                        </div>
-                        @auth
-                            <a href="{{ route('inscripcion') }}" class="btn-curso mt-auto">Inscribirme</a>
-                        @else
-                            <button type="button" class="btn-curso mt-auto" data-bs-toggle="modal" data-bs-target="#modalLogin">Inscribirme</button>
-                        @endauth
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="card curso-card shadow-sm h-100">
-                    <img src="{{ asset('images/cursos/curso-historia.jpg') }}" class="card-img-top" alt="Historia">
-                    <div class="card-body d-flex flex-column">
-                        <span class="curso-badge mb-2 d-inline-block">Humanidades</span>
-                        <h5>Historia y Geografía</h5>
-                        <p>Análisis crítico de eventos históricos y comprensión del mundo contemporáneo.</p>
-                        <div class="curso-info mb-3">
-                            <span><i class="bi bi-clock me-1"></i>2 meses</span>
-                            <span><i class="bi bi-people me-1"></i>28 alumnos</span>
-                            <span><i class="bi bi-star-fill text-warning me-1"></i>4.6</span>
-                        </div>
-                        @auth
-                            <a href="{{ route('inscripcion') }}" class="btn-curso mt-auto">Inscribirme</a>
-                        @else
-                            <button type="button" class="btn-curso mt-auto" data-bs-toggle="modal" data-bs-target="#modalLogin">Inscribirme</button>
-                        @endauth
-                    </div>
-                </div>
-            </div>
+            @endforeach
 
         </div>
+
+        @auth
+        @if(!empty(session('carrito')))
+        <div class="text-center mt-5">
+            <a href="{{ route('carrito.index') }}" class="btn btn-dark rounded-pill px-5 py-3 fw-700" style="font-size:.95rem">
+                <i class="bi bi-cart3 me-2"></i>Ver mi carrito ({{ count(session('carrito')) }} {{ count(session('carrito')) === 1 ? 'curso' : 'cursos' }})
+                &nbsp;—&nbsp; S/. {{ collect(session('carrito'))->sum('precio') }}
+            </a>
+        </div>
+        @endif
+        @endauth
+
     </div>
 </section>
 

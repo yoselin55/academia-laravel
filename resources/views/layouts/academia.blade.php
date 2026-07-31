@@ -16,6 +16,9 @@
         .navbar { background: linear-gradient(90deg,#0f172a,#1e293b) !important; border-bottom: 1px solid rgba(255,255,255,0.07); }
         .btn-inscripcion { background: #f59e0b; color: #0f172a; font-weight: 700; border: none; border-radius: 50px; padding: 6px 18px; font-size: 0.82rem; transition: all .2s; }
         .btn-inscripcion:hover { background: #d97706; color: #fff; }
+        .cart-btn { position: relative; color: rgba(255,255,255,.75); font-size: 1.25rem; text-decoration: none; transition: color .2s; }
+        .cart-btn:hover { color: #f59e0b; }
+        .cart-badge { position: absolute; top: -6px; right: -8px; background: #f59e0b; color: #0f172a; font-size: .6rem; font-weight: 800; width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
         footer { background: #0f172a !important; }
         .footer-inner { border-top: 1px solid rgba(255,255,255,0.08) !important; }
         .social-bar { background: #0f172a; border-top: 1px solid rgba(255,255,255,0.07); }
@@ -60,9 +63,14 @@
                         </ul>
                     </li>
 
+                    {{-- Icono carrito --}}
                     <li class="nav-item ms-lg-2">
-                        <a href="{{ route('inscripcion') }}" class="btn-inscripcion">
-                            <i class="bi bi-pencil-square me-1"></i>Inscripción
+                        <a href="{{ route('carrito.index') }}" class="cart-btn d-inline-flex align-items-center">
+                            <i class="bi bi-cart3"></i>
+                            @php $cantCarrito = count(session('carrito', [])); @endphp
+                            @if($cantCarrito > 0)
+                                <span class="cart-badge">{{ $cantCarrito }}</span>
+                            @endif
                         </a>
                     </li>
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\Inscripcion;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -16,8 +17,13 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): View
     {
+        $inscripciones = Inscripcion::where('user_id', $request->user()->id)
+            ->orderByDesc('created_at')
+            ->get();
+
         return view('profile.edit', [
-            'user' => $request->user(),
+            'user'          => $request->user(),
+            'inscripciones' => $inscripciones,
         ]);
     }
 

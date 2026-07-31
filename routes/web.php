@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AlumnoController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\Admin\InscripcionAdminController;
 use App\Http\Controllers\Admin\AdminUserController;
 use Illuminate\Support\Facades\Route;
@@ -27,7 +28,20 @@ Route::post('/inscripcion', function(\Illuminate\Http\Request $req) {
     ]);
     return back()->with('enviado', true);
 })->name('inscripcion.enviar')->middleware('auth');
+// Carrito (ver carrito es público, agregar requiere auth)
+Route::get('/carrito',           [CartController::class, 'index'])->name('carrito.index');
+Route::post('/carrito/{slug}',   [CartController::class, 'add'])->name('carrito.add')->middleware('auth');
+Route::delete('/carrito/{slug}', [CartController::class, 'remove'])->name('carrito.remove')->middleware('auth');
+Route::delete('/carrito',        [CartController::class, 'clear'])->name('carrito.clear')->middleware('auth');
+Route::get('/checkout',          [CartController::class, 'checkout'])->name('carrito.checkout')->middleware('auth');
+Route::post('/checkout',         [CartController::class, 'processCheckout'])->name('carrito.process')->middleware('auth');
+
 Route::get('/blog',     fn() => view('blog'))->name('blog');
+Route::get('/blog/{slug}', function ($slug) {
+    $permitidos = ['algebra-rapido','vocabulario-ingles','herramientas-digitales','ensayo-academico','fisica-newton','fechas-historicas','guia-algebra','guia-horario','guia-servidor','guia-comprension'];
+    if (!in_array($slug, $permitidos)) abort(404);
+    return view('blog-articulo', ['slug' => $slug]);
+})->name('blog.show');
 Route::get('/contacto', fn() => view('contacto'))->name('contacto');
 Route::post('/contacto', function(\Illuminate\Http\Request $req) {
     return back()->with('enviado', true);

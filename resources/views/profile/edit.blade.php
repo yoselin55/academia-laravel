@@ -17,6 +17,12 @@
     .btn-danger { background: #fee2e2; color: #991b1b; border: none; border-radius: 10px; font-weight: 700; padding: 10px 28px; transition: all .2s; }
     .btn-danger:hover { background: #ef4444; color: #fff; }
     .avatar-circle { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg,#f59e0b,#d97706); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; color: #0f172a; flex-shrink: 0; }
+    .curso-item { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #f1f5f9; }
+    .curso-item:last-child { border-bottom: none; }
+    .curso-icon { width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg,#0f172a,#1e3a5f); display: flex; align-items: center; justify-content: center; color: #f59e0b; font-size: 1.1rem; flex-shrink: 0; }
+    .curso-name { font-weight: 700; color: #0f172a; font-size: .9rem; }
+    .curso-meta { font-size: .75rem; color: #94a3b8; }
+    .estado-badge { font-size: .7rem; font-weight: 700; padding: 3px 10px; border-radius: 50px; background: #dcfce7; color: #166534; }
 </style>
 @endpush
 
@@ -37,6 +43,67 @@
     <div class="container">
         <div class="row g-4 justify-content-center">
             <div class="col-lg-7">
+
+                {{-- Mis cursos --}}
+                @if(Auth::user()->role !== 'admin')
+                <div class="profile-card mb-4">
+                    <div class="profile-card-header">
+                        <i class="bi bi-mortarboard-fill"></i>
+                        <span>Mis cursos comprados</span>
+                        @if($inscripciones->count() > 0)
+                            <span class="ms-auto" style="background:rgba(245,158,11,.2);color:#f59e0b;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:50px">
+                                {{ $inscripciones->count() }} {{ $inscripciones->count() === 1 ? 'curso' : 'cursos' }}
+                            </span>
+                        @endif
+                    </div>
+                    <div class="profile-card-body">
+                        @if($inscripciones->isEmpty())
+                            <div class="text-center py-4">
+                                <i class="bi bi-cart-x" style="font-size:2.5rem;color:#cbd5e1"></i>
+                                <p class="text-muted mt-2 mb-3" style="font-size:.88rem">Aún no has comprado ningún curso.</p>
+                                <a href="{{ route('cursos') }}" class="btn-save" style="text-decoration:none;padding:8px 20px;font-size:.82rem">
+                                    <i class="bi bi-search me-1"></i>Ver cursos disponibles
+                                </a>
+                            </div>
+                        @else
+                            @php
+                                $iconos = [
+                                    'matematica'   => 'bi-calculator',
+                                    'comunicacion' => 'bi-chat-quote-fill',
+                                    'ciencias'     => 'bi-lightning-fill',
+                                    'ingles'       => 'bi-translate',
+                                    'computacion'  => 'bi-laptop-fill',
+                                    'historia'     => 'bi-globe-americas',
+                                ];
+                            @endphp
+                            @foreach($inscripciones as $ins)
+                            <div class="curso-item">
+                                <div class="curso-icon">
+                                    <i class="bi {{ $iconos[$ins->curso] ?? 'bi-book-fill' }}"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="curso-name">{{ \App\Models\Inscripcion::nombreCurso($ins->curso) }}</div>
+                                    <div class="curso-meta">
+                                        @if($ins->turno) <i class="bi bi-clock me-1"></i>{{ $ins->turno }} &nbsp;·&nbsp; @endif
+                                        <i class="bi bi-calendar3 me-1"></i>{{ $ins->created_at->format('d/m/Y') }}
+                                    </div>
+                                </div>
+                                <span class="estado-badge"><i class="bi bi-check2 me-1"></i>Inscrito</span>
+                            </div>
+                            @endforeach
+
+                            @php
+                                $precios = ['matematica'=>150,'comunicacion'=>120,'ciencias'=>140,'ingles'=>180,'computacion'=>160,'historia'=>110];
+                                $totalInvertido = $inscripciones->sum(fn($i) => $precios[$i->curso] ?? 0);
+                            @endphp
+                            <div class="mt-3 pt-3 d-flex justify-content-between align-items-center" style="border-top:1px solid #f1f5f9">
+                                <span style="font-size:.78rem;color:#94a3b8">Total invertido</span>
+                                <span style="font-weight:800;color:#f59e0b;font-size:1.1rem">S/. {{ number_format($totalInvertido, 2) }}</span>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+                @endif
 
                 {{-- Información del perfil --}}
                 <div class="profile-card mb-4">
