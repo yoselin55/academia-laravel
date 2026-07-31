@@ -1,62 +1,57 @@
-# Academia Flores
+# 🎓 Academia Flores
 
-Proyecto web académico desarrollado con **Laravel 12** para la gestión de cursos, inscripciones y biblioteca digital.
+<p align="center">
+  <strong>Proyecto web académico para la gestión de cursos, inscripciones y biblioteca digital.</strong>
+</p>
 
-## 🌐 Sitio en producción
-
-**[https://academia-flores.site.je/academia-laravel/public](https://academia-flores.site.je/academia-laravel/public)**
-
-## ✨ Funcionalidades
-
-- Página de inicio con presentación de la academia
-- Catálogo de **cursos** con filtros por categoría
-- Perfil de **docentes**
-- **Biblioteca digital** con recursos educativos
-- **Formulario de inscripción** (requiere cuenta de alumno)
-- Panel de **administrador**: ver inscripciones y gestionar admins
-- Autenticación con roles: `admin` y `alumno`
-
-## 🛠 Tecnologías
-
-- PHP 8.3 / Laravel 12
-- MySQL
-- Bootstrap 5 + Bootstrap Icons
-- Google Fonts (Poppins)
-- Blade Templates
-
-## 🚀 Instalación local
-
-```bash
-git clone https://github.com/yoselin55/academia-laravel.git
-cd academia-laravel
-composer install
-cp .env.example .env
-php artisan key:generate
-# Configura tu .env con los datos de tu BD local
-php artisan migrate
-php artisan serve
-```
-
-## 👤 Credenciales de prueba (admin)
-
-- **Email:** yoselin.flores@tecsup.edu.pe
-- **Contraseña:** yoselinf
-
-## 📁 Estructura principal
-
-```
-app/
-├── Http/Controllers/
-│   ├── Admin/          # Controladores de administración
-│   └── Auth/           # Autenticación Breeze
-├── Models/             # User, Inscripcion, Alumno
-resources/views/
-├── admin/              # Vistas del panel admin
-├── auth/               # Login, registro
-├── layouts/            # Layout principal academia.blade.php
-└── *.blade.php         # Vistas de cada sección
-```
+<p align="center">
+  <img src="https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel">
+  <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
+  <img src="https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" alt="Bootstrap">
+</p>
 
 ---
 
-Desarrollado por **Yoselin Fabiola Flores Quispe**
+## 🏫 Información Académica
+
+* **Institución:** Tecsup
+* **Curso:** Desarrollo de Aplicaciones Web
+* **Ciclo:** 3er Ciclo
+* **Propósito:** Proyecto práctico de aplicación de arquitectura MVC, sistemas de autenticación y gestión de bases de datos relacionales en el entorno de Laravel.
+
+## 🌐 Sitio en Producción
+
+Puedes acceder al proyecto desplegado aquí:  
+🚀 **[https://academia-flores.site.je/academia-laravel/public](https://academia-flores.site.je/academia-laravel/public)**
+
+---
+
+## ✨ Funcionalidades Clave
+
+* 🏠 **Página de Inicio:** Presentación institucional interactiva de la academia.
+* 📚 **Catálogo de Cursos:** Sistema de exploración con filtros avanzados por categoría.
+* 👩‍🏫 **Perfiles Docentes:** Espacio dedicado a la presentación del equipo académico.
+* 📖 **Biblioteca Digital:** Repositorio centralizado de recursos educativos descargables.
+* 📝 **Formulario de Inscripción:** Flujo de matrícula automatizado (requiere cuenta activa de alumno).
+* 🔐 **Autenticación por Roles:** Control de acceso seguro diferenciado para `admin` y `alumno`.
+* 📊 **Panel de Administración:** Gestión integral de inscripciones y administración de usuarios del sistema.
+
+---
+
+## 🛠️ Tecnologías y Herramientas
+
+* **Backend:** PHP 8.3 / Laravel 12 (Breeze para autenticación)
+* **Frontend:** Blade Templates, Bootstrap 5 + Bootstrap Icons, Google Fonts (Poppins)
+* **Base de Datos:** MySQL
+
+---
+
+## 🚀 Instalación y Configuración Local
+
+Sigue estos pasos para levantar el entorno de desarrollo:
+
+1. **Clonar el repositorio:**
+```bash
+   git clone [https://github.com/yoselin55/academia-laravel.git](https://github.com/yoselin55/academia-laravel.git)
+   cd academia-laravel
